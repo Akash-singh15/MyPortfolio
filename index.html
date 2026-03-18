@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Deepak Ruhela — Portfolio</title>
+<title>Akash Singh — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
@@ -125,6 +125,7 @@
     background:
       radial-gradient(ellipse 70% 60% at 70% 40%, rgba(124,108,255,0.12) 0%, transparent 60%),
       radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,229,192,0.06) 0%, transparent 55%);
+    animation: heroBgFloat 14s ease-in-out infinite alternate;
   }
 
   .hero-grid-line {
@@ -135,6 +136,7 @@
       linear-gradient(90deg, rgba(124,108,255,0.04) 1px, transparent 1px);
     background-size: 60px 60px;
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+    animation: gridDrift 20s linear infinite;
   }
 
   .hero-inner {
@@ -153,6 +155,9 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: heroFadeUp 0.7s ease forwards;
   }
 
   .hero-tag::before {
@@ -178,6 +183,15 @@
     -webkit-text-stroke: 1.5px var(--accent);
   }
 
+  h1 .line1,
+  h1 .line2 {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroFadeUp 0.8s ease forwards;
+  }
+
+  h1 .line2 { animation-delay: 0.12s; }
+
   .hero-desc {
     font-size: 1.05rem;
     color: var(--muted);
@@ -185,12 +199,20 @@
     margin-bottom: 2.5rem;
     font-weight: 300;
     line-height: 1.7;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: heroFadeUp 0.8s ease forwards;
+    animation-delay: 0.22s;
   }
 
   .hero-cta {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: heroFadeUp 0.8s ease forwards;
+    animation-delay: 0.34s;
   }
 
   .btn {
@@ -288,12 +310,39 @@
     text-overflow: ellipsis;
   }
 
-  .pdf-iframe {
+  .pdf-content {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .pdf-canvas {
     width: 100%;
     height: 100%;
-    border: 0;
+    max-height: 100%;
     display: block;
-    background: var(--bg);
+  }
+
+  .pdf-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    gap: 1rem;
+    background: rgba(10,10,15,0.9);
+    color: var(--text);
+  }
+
+  .pdf-fallback a {
+    text-decoration: none;
   }
 
   @media (max-width: 768px) {
@@ -310,6 +359,107 @@
     flex-direction: column;
     gap: 1.5rem;
     z-index: 2;
+    animation: heroLinksFloat 4s ease-in-out infinite;
+  }
+
+  .hero-profile-card {
+    width: 360px;
+    background: rgba(22,22,31,0.75);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  }
+
+  .hero-profile-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+  }
+
+  .hero-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 340px;
+    border-radius: 10px;
+    border: 1px solid rgba(124,108,255,0.35);
+    background:
+      url("assets/images/profile-akash.jpg.png") center/cover no-repeat,
+      radial-gradient(circle at 30% 25%, rgba(124,108,255,0.35), transparent 35%),
+      radial-gradient(circle at 70% 75%, rgba(0,229,192,0.22), transparent 40%),
+      linear-gradient(135deg, #171724, #101018);
+    display: grid;
+    place-items: center;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    overflow: hidden;
+  }
+
+  .hero-profile-card:hover .hero-photo {
+    transform: scale(1.03) rotate(-0.4deg);
+    border-color: rgba(124,108,255,0.7);
+    box-shadow: 0 0 0 2px rgba(124,108,255,0.18), 0 16px 26px rgba(124,108,255,0.16);
+  }
+
+  .hero-handles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.95rem;
+  }
+
+  .hero-handle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    text-decoration: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s, background 0.2s;
+    text-transform: uppercase;
+  }
+
+  .hero-handle svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .hero-handle:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: rgba(124,108,255,0.08);
+    transform: translateX(3px);
+  }
+
+  @keyframes heroBgFloat {
+    0% { transform: scale(1) translate3d(0, 0, 0); }
+    100% { transform: scale(1.04) translate3d(-1.5%, -1%, 0); }
+  }
+
+  @keyframes gridDrift {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 60px 30px, 30px 60px; }
+  }
+
+  @keyframes heroFadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes heroLinksFloat {
+    0%, 100% { transform: translateY(calc(-50% - 3px)); }
+    50% { transform: translateY(calc(-50% + 3px)); }
   }
 
   .hero-social {
@@ -496,6 +646,7 @@
     background: var(--card-glow);
     opacity: 0;
     transition: opacity 0.3s;
+    pointer-events: none;
   }
 
   .project-card:hover {
@@ -1008,7 +1159,19 @@
     .nav-links a { font-size: 0.9rem; }
 
     #hero { padding: 100px 5vw 60px; flex-direction: column; }
-    .hero-links { position: static; transform: none; flex-direction: row; margin-top: 3rem; }
+    .hero-links {
+      position: static;
+      transform: none;
+      flex-direction: column;
+      margin-top: 2.2rem;
+      width: 100%;
+      max-width: 420px;
+      right: auto;
+      top: auto;
+      animation: none;
+    }
+    .hero-profile-card { width: 100%; }
+    .hero-photo { max-width: 500px; min-height: 500px; margin: 10px auto; }
     .hero-social { flex-direction: row; }
     .hero-social::after { display: none; }
 
@@ -1021,6 +1184,28 @@
     .certs-grid { grid-template-columns: 1fr; }
     section { padding: 70px 5vw; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg,
+    .hero-grid-line,
+    .hero-tag,
+    h1 .line1,
+    h1 .line2,
+    .hero-desc,
+    .hero-cta,
+    .hero-links {
+      animation: none !important;
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-profile-card,
+    .hero-photo,
+    .hero-handle {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1030,7 +1215,7 @@
 
 <!-- ─── NAV ─── -->
 <nav>
-  <a href="#hero" class="nav-logo">DR<span>.</span></a>
+  <a href="#hero" class="nav-logo">AS<span>.</span></a>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -1051,13 +1236,13 @@
   <div class="hero-grid-line"></div>
 
   <div class="hero-inner">
-    <p class="hero-tag">Computer Science &amp; Engineering Student</p>
+    <p class="hero-tag">B.Tech CSE Student &amp; Full-Stack Learner</p>
     <h1>
-      <span class="line1">DEEPAK</span>
-      <span class="line2">RUHELA</span>
+      <span class="line1">AKASH</span>
+      <span class="line2">SINGH</span>
     </h1>
     <p class="hero-desc">
-      Building intelligent systems and clean interfaces — from ML crop prediction models to educational web platforms. Passionate about problem solving and precision engineering.
+      Building practical software solutions with strong logic and clean execution — from plagiarism detection tools to agriculture innovation systems powered by APIs and data insights.
     </p>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">View Projects →</a>
@@ -1065,7 +1250,7 @@
       <button
         type="button"
         class="btn btn-ghost"
-        data-pdf="resume.pdf"
+        data-pdf="assets/pdfs/cv-akash-singh.pdf"
         data-pdf-title="Resume (PDF)"
         id="cv-toggle"
       >View CV</button>
@@ -1073,11 +1258,30 @@
   </div>
 
   <div class="hero-links">
-    <div class="hero-social">
-      <a href="https://github.com/DeepakR69/" class="social-link" target="_blank" rel="noopener">GH</a>
-      <a href="https://linkedin.com/in/deepak-ruhela-5b889529b/" class="social-link" target="_blank" rel="noopener">LI</a>
-      <a href="mailto:deepakruhela571@gmail.com" class="social-link">✉</a>
+    <div class="hero-profile-card reveal">
+      <div class="hero-photo" aria-label="Profile photo"></div>
+      <div class="hero-handles">
+        <a href="https://github.com/Akash-singh15" class="hero-handle" target="_blank" rel="noopener">
+          GitHub · @Akash-singh15
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.11.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.386-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.42-1.305.763-1.605-2.665-.304-5.467-1.332-5.467-5.93 0-1.31.467-2.38 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.296-1.23 3.296-1.23.653 1.653.242 2.874.118 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.92.43.37.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .319.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/--akashsingh15/" class="hero-handle" target="_blank" rel="noopener">
+          LinkedIn · /akashsingh15
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.11 1 2.5 1 4.98 2.12 4.98 3.5zM0 24h5V7H0v17zm7.5-17h4.8v2.3h.1c.7-1.3 2.4-2.7 4.9-2.7 5.2 0 6.2 3.4 6.2 7.8V24h-5V14.2c0-2.3-.04-5.3-3.2-5.3-3.2 0-3.7 2.5-3.7 5.1V24h-5V7z"/>
+          </svg>
+        </a>
+        <a href="mailto:akashrathour1512@gmail.com" class="hero-handle">
+          Email · akashrathour1512
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </a>
+      </div>
     </div>
+
   </div>
 </section>
 
@@ -1097,8 +1301,9 @@
       <div class="skill-pills">
         <span class="pill">C</span>
         <span class="pill">C++</span>
-        <span class="pill">Python</span>
         <span class="pill">Java</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">PHP</span>
       </div>
     </div>
 
@@ -1108,6 +1313,8 @@
       <div class="skill-pills">
         <span class="pill green">HTML</span>
         <span class="pill green">CSS</span>
+        <span class="pill green">NodeJS</span>
+        <span class="pill green">React</span>
       </div>
     </div>
 
@@ -1116,6 +1323,7 @@
       <h3 class="skill-cat-title">Tools &amp; Platforms</h3>
       <div class="skill-pills">
         <span class="pill">MySQL</span>
+        <span class="pill">Git</span>
       </div>
     </div>
 
@@ -1123,10 +1331,11 @@
       <p class="skill-cat-label">Professional</p>
       <h3 class="skill-cat-title">Soft Skills</h3>
       <div class="skill-pills">
-        <span class="pill red">Adaptable</span>
         <span class="pill red">Problem Solving</span>
-        <span class="pill red">Teamwork</span>
-        <span class="pill red">Leadership</span>
+        <span class="pill red">Team Collaboration</span>
+        <span class="pill red">Rapid Learning</span>
+        <span class="pill red">Time Management</span>
+        <span class="pill red">Adaptability</span>
       </div>
     </div>
   </div>
@@ -1145,40 +1354,42 @@
 
     <div class="project-card reveal">
       <p class="project-num">001</p>
-      <span class="project-tag">Machine Learning</span>
-      <h3 class="project-title">Crop Prediction ML Model</h3>
+      <span class="project-tag">Web Tool</span>
+      <h3 class="project-title">Plagiarism Checker — Duplicate Content Detection</h3>
       <p class="project-desc">
-        A machine-learning model that predicts the most suitable crops based on environmental and soil parameters — NPK values, temperature, humidity, pH, and rainfall. Trained on real agricultural datasets with high-accuracy recommendations for precision farming.
-      </p>
-      <div class="project-tech">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">Random Forest</span>
-        <span class="tech-tag">SVM</span>
-        <span class="tech-tag">Decision Tree</span>
-        <span class="tech-tag">Cross-validation</span>
-      </div>
-      <div class="project-footer">
-        <span class="project-date">April 2025</span>
-        <a href="https://github.com/DeepakR69/" class="project-link" target="_blank">GitHub →</a>
-      </div>
-    </div>
-
-    <div class="project-card reveal">
-      <p class="project-num">002</p>
-      <span class="project-tag">Web Development</span>
-      <h3 class="project-title">Ecosystem Environmental Website</h3>
-      <p class="project-desc">
-        An educational web platform explaining core ecosystem concepts and the importance of each organism. Features a visually engaging interface with an interactive gallery covering environmental factors, food chains, and pollution types.
+        Built a plagiarism-checking tool to analyze text similarity using string-matching logic and algorithmic techniques, helping detect duplicate or highly similar content accurately.
       </p>
       <div class="project-tech">
         <span class="tech-tag">HTML</span>
         <span class="tech-tag">CSS</span>
         <span class="tech-tag">JavaScript</span>
-        <span class="tech-tag">UI/UX Design</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">String Matching</span>
       </div>
       <div class="project-footer">
-        <span class="project-date">October 2023</span>
-        <a href="https://github.com/DeepakR69/" class="project-link" target="_blank">GitHub →</a>
+        <span class="project-date">September 2025</span>
+        <a href="https://github.com/Akash-singh15/Plagiarism-Checker" class="project-link" target="_blank">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <p class="project-num">002</p>
+      <span class="project-tag">Agri-Tech</span>
+      <h3 class="project-title">AgroInnovate — Modern Agriculture Innovation Check</h3>
+      <p class="project-desc">
+        Developed a smart agriculture platform that analyzes weather and temperature data for cultivation suitability, tracks annual crop price trends, and forecasts future prices for better farmer decision-making.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">CSS</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">PHP</span>
+        <span class="tech-tag">APIs</span>
+        <span class="tech-tag">JSON</span>
+      </div>
+      <div class="project-footer">
+        <span class="project-date">April 2025</span>
+        <a href="https://github.com/Akash-singh15/AgroInnovate" class="project-link" target="_blank">GitHub →</a>
       </div>
     </div>
 
@@ -1196,14 +1407,14 @@
 
   <div class="training-item reveal">
     <div class="training-meta">
-      <span class="training-org">CSE Pathshala</span>
+      <span class="training-org">Summer Training Program</span>
       <span class="training-date">August 2025</span>
     </div>
-    <h3 class="training-title">Student Record Management System</h3>
+    <h3 class="training-title">Logic Building Programming and DSA</h3>
     <ul class="training-points">
-      <li>Built a modular Student Record Management System with separate input, processing, and output components.</li>
-      <li>Implemented file-based data handling — storing, retrieving, and updating records using structured processing logic.</li>
-      <li>Developed skills in system architecture, problem-solving, and clean code practices, ensuring reliable data flow and accurate record display.</li>
+      <li>Trainee in logic building, programming fundamentals, and data structures with hands-on problem-solving practice.</li>
+      <li>Developed strong logical thinking and algorithm design abilities for efficient and scalable coding solutions.</li>
+      <li>Worked extensively with core DSA concepts to solve practical coding tasks with cleaner and faster implementations.</li>
     </ul>
   </div>
 </section>
@@ -1222,31 +1433,41 @@
     <div class="cert-card reveal">
       <div class="cert-icon">🧮</div>
       <div>
-        <p class="cert-issuer">Infosys</p>
-        <h4 class="cert-name">Computational Theory</h4>
-        <p class="cert-date">August 2025</p>
+        <p class="cert-issuer">FreeCodeCamp</p>
+        <h4 class="cert-name">Legacy Responsive Web Design V8</h4>
+        <p class="cert-date">November 2023</p>
       </div>
-      <button type="button" class="btn btn-ghost btn-small" data-pdf="cert-computational-theory.pdf" data-pdf-title="Computational Theory (Infosys)">View PDF</button>
+      <button type="button" class="btn btn-ghost btn-small" data-pdf="assets/pdfs/cert-legacy-responsive-web-design-v8.pdf" data-pdf-title="Legacy Responsive Web Design V8">View PDF</button>
     </div>
 
     <div class="cert-card reveal">
       <div class="cert-icon">🧠</div>
       <div>
-        <p class="cert-issuer">Infosys</p>
-        <h4 class="cert-name">Implementing Deep Learning</h4>
-        <p class="cert-date">August 2025</p>
+        <p class="cert-issuer">Google</p>
+        <h4 class="cert-name">The Bits and Bytes of Computer Networking</h4>
+        <p class="cert-date">November 2024</p>
       </div>
-      <button type="button" class="btn btn-ghost btn-small" data-pdf="cert-implementing-deep-learning.pdf" data-pdf-title="Implementing Deep Learning (Infosys)">View PDF</button>
+      <button type="button" class="btn btn-ghost btn-small" data-pdf="assets/pdfs/cert-bits-and-bytes-networking-google.pdf" data-pdf-title="The Bits and Bytes of Computer Networking">View PDF</button>
     </div>
 
     <div class="cert-card reveal">
       <div class="cert-icon">☁️</div>
       <div>
-        <p class="cert-issuer">NPTEL</p>
-        <h4 class="cert-name">Cloud Computing</h4>
-        <p class="cert-date">August 2025</p>
+        <p class="cert-issuer">IBM</p>
+        <h4 class="cert-name">Introduction to Hardware and Operating Systems</h4>
+        <p class="cert-date">December 2024</p>
       </div>
-      <button type="button" class="btn btn-ghost btn-small" data-pdf="cert-nptel-cloud-computing.pdf" data-pdf-title="Cloud Computing (NPTEL)">View PDF</button>
+      <button type="button" class="btn btn-ghost btn-small" data-pdf="assets/pdfs/cert-intro-hardware-operating-systems-ibm.pdf" data-pdf-title="Introduction to Hardware and Operating Systems">View PDF</button>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-icon">📘</div>
+      <div>
+        <p class="cert-issuer">Training</p>
+        <h4 class="cert-name">Logic Building, Programming, and Data Structures</h4>
+        <p class="cert-date">July 2025</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-small" data-pdf="assets/pdfs/cert-logic-building-programming-dsa.pdf" data-pdf-title="Logic Building, Programming, and Data Structures">View PDF</button>
     </div>
 
   </div>
@@ -1259,7 +1480,13 @@
       <div class="pdf-modal-title" id="pdf-title">PDF Preview</div>
       <button type="button" class="btn btn-ghost btn-small" id="pdf-close">Close ✕</button>
     </div>
-    <iframe id="pdf-iframe" class="pdf-iframe" title="PDF Preview" loading="lazy"></iframe>
+    <div class="pdf-content">
+      <canvas id="pdf-canvas" class="pdf-canvas" aria-label="PDF Preview"></canvas>
+      <div class="pdf-fallback" style="display:none;">
+        <p>Your browser does not support embedded PDFs.</p>
+        <a href="#" id="pdf-download-link" class="btn btn-primary btn-small">Download PDF</a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1277,16 +1504,16 @@
     <div class="achievement-item reveal">
       <div class="achievement-num">01</div>
       <div class="achievement-text">
-        <strong>Hackathon Participant</strong>
-        <span>Participated in a competitive hackathon at Lovely Professional University — March 2025</span>
+        <strong>Multi-Domain Technical Skill Development</strong>
+        <span>Multi-Domain Technical Skill Development — completed globally recognized certifications from FreeCodeCamp, Google, and IBM (Dec 2024).</span>
       </div>
     </div>
 
     <div class="achievement-item reveal">
       <div class="achievement-num">02</div>
       <div class="achievement-text">
-        <strong>HackerRank 4-Star Python</strong>
-        <span>Earned a 4-star rating in Python Programming on HackerRank — April 2024</span>
+        <strong>Practical Project Implementation Excellence</strong>
+        <span>Built real-world applications including Plagiarism Checker and AgroInnovate, applying DSA and API-based programming (Sep 2025).</span>
       </div>
     </div>
 
@@ -1305,24 +1532,24 @@
   <div class="edu-timeline reveal">
 
     <div class="edu-item">
-      <p class="edu-period">August 2023 – Present</p>
+      <p class="edu-period">Since August 2023</p>
       <h3 class="edu-degree">B.Tech — Computer Science &amp; Engineering</h3>
       <p class="edu-school">Lovely Professional University, Punjab, India</p>
-      <span class="edu-score">CGPA: 5.81</span>
+      <span class="edu-score">CGPA: 6.88</span>
     </div>
 
     <div class="edu-item">
-      <p class="edu-period">April 2021 – March 2022</p>
+      <p class="edu-period">March 2023</p>
       <h3 class="edu-degree">Intermediate (Class XII)</h3>
-      <p class="edu-school">Unique School of Modern Education, Pachore, Madhya Pradesh</p>
-      <span class="edu-score">72.2%</span>
+      <p class="edu-school">Gram Bharati College, Bhabhua, Bihar</p>
+      <span class="edu-score">77%</span>
     </div>
 
     <div class="edu-item">
-      <p class="edu-period">May 2019 – March 2020</p>
+      <p class="edu-period">March 2021</p>
       <h3 class="edu-degree">Matriculation (Class X)</h3>
-      <p class="edu-school">Unique School of Modern Education, Pachore, Madhya Pradesh</p>
-      <span class="edu-score">90.0%</span>
+      <p class="edu-school">Harmony International School, Bhabhua, Bihar</p>
+      <span class="edu-score">76%</span>
     </div>
 
   </div>
@@ -1336,42 +1563,42 @@
     <p class="section-label" data-num="07" style="justify-content:center">Let's connect</p>
     <h2 class="section-title" style="text-align:center">Get In <em>Touch</em></h2>
     <p class="contact-desc reveal">
-      I'm open to internships, collaborations, and interesting projects. Drop a message or connect on any platform below.
+      I'm open to internships, collaborations, and development opportunities. Reach out to discuss projects, ideas, or potential roles.
     </p>
 
     <div class="contact-links reveal">
 
-      <a href="mailto:deepakruhela571@gmail.com" class="contact-link">
+      <a href="mailto:akashrathour1512@gmail.com" class="contact-link">
         <div>
           <span>Email</span>
-          deepakruhela571@gmail.com
+          akashrathour1512@gmail.com
         </div>
       </a>
 
-      <a href="https://linkedin.com/in/deepak-ruhela-5b889529b/" class="contact-link" target="_blank" rel="noopener">
+      <a href="https://www.linkedin.com/in/--akashsingh15/" class="contact-link" target="_blank" rel="noopener">
         <div>
           <span>LinkedIn</span>
-          deepak-ruhela
+          akashsingh15
         </div>
       </a>
 
-      <a href="https://github.com/DeepakR69/" class="contact-link" target="_blank" rel="noopener">
+      <a href="https://github.com/Akash-singh15" class="contact-link" target="_blank" rel="noopener">
         <div>
           <span>GitHub</span>
-          DeepakR69
+          Akash-singh15
         </div>
       </a>
 
-      <a href="tel:+919131348832" class="contact-link">
+      <a href="tel:+918603811886" class="contact-link">
         <div>
           <span>Phone</span>
-          +91 91313 48832
+          +91 86038 11886
         </div>
       </a>
 
     </div>
 
-    <a href="mailto:deepakruhela571@gmail.com" class="btn btn-primary reveal" style="margin:0 auto; display:inline-flex;">
+    <a href="mailto:akashrathour1512@gmail.com" class="btn btn-primary reveal" style="margin:0 auto; display:inline-flex;">
       Send a Message →
     </a>
   </div>
@@ -1379,11 +1606,16 @@
 
 <!-- ─── FOOTER ─── -->
 <footer>
-  <p>© 2025 Deepak Ruhela. Built with HTML, CSS &amp; JS.</p>
+  <p>© 2026 Akash Singh. Built with HTML, CSS &amp; JS.</p>
   <p>Lovely Professional University · Punjab, India</p>
 </footer>
 
 <!-- ─── SCRIPTS ─── -->
+<!-- PDF.js for consistent in-overlay PDF rendering -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+</script>
 <script>
   // ─── Cursor dot
   const cursor = document.getElementById('cursor');
@@ -1431,32 +1663,66 @@
     });
   }, { passive: true });
 
-  // ─── Full-screen PDF overlay viewer
+  // ─── Full-screen PDF overlay viewer (pdf.js)
   const pdfOverlay = document.getElementById('pdf-overlay');
-  const pdfIframe = document.getElementById('pdf-iframe');
+  const pdfCanvas = document.getElementById('pdf-canvas');
+  const pdfDownloadLink = document.getElementById('pdf-download-link');
+  const pdfFallback = document.querySelector('.pdf-fallback');
   const pdfTitle = document.getElementById('pdf-title');
   const pdfClose = document.getElementById('pdf-close');
 
-  function withPdfChromeHidden(url) {
-    if (!url) return url;
-    return url.includes('#') ? url : `${url}#toolbar=0&navpanes=0&scrollbar=0`;
+  let pdfDocument = null;
+  let pdfRenderTask = null;
+
+  function renderPage(page) {
+    const container = pdfCanvas.parentElement;
+    const containerWidth = container.clientWidth;
+    const viewport = page.getViewport({ scale: 1 });
+    const scale = containerWidth / viewport.width;
+    const scaledViewport = page.getViewport({ scale });
+
+    pdfCanvas.width = Math.floor(scaledViewport.width);
+    pdfCanvas.height = Math.floor(scaledViewport.height);
+
+    const ctx = pdfCanvas.getContext('2d');
+    pdfRenderTask = page.render({ canvasContext: ctx, viewport: scaledViewport });
+
+    return pdfRenderTask.promise;
   }
 
   function openPdf({ title, url }) {
-    if (!pdfOverlay || !pdfIframe) return;
+    if (!pdfOverlay || !pdfCanvas) return;
     pdfTitle.textContent = title || 'PDF Preview';
-    pdfIframe.setAttribute('src', withPdfChromeHidden(url));
+    if (pdfDownloadLink) pdfDownloadLink.setAttribute('href', url);
+    if (pdfFallback) pdfFallback.style.display = 'none';
+
     pdfOverlay.hidden = false;
     pdfOverlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
+
+    // Load and render
+    pdfjsLib.getDocument(url).promise.then((doc) => {
+      pdfDocument = doc;
+      return doc.getPage(1);
+    }).then((page) => {
+      return renderPage(page);
+    }).catch(() => {
+      if (pdfFallback) pdfFallback.style.display = 'flex';
+    });
   }
 
   function closePdf() {
-    if (!pdfOverlay || !pdfIframe) return;
+    if (!pdfOverlay || !pdfCanvas) return;
     pdfOverlay.hidden = true;
     pdfOverlay.setAttribute('aria-hidden', 'true');
-    pdfIframe.setAttribute('src', '');
     document.body.classList.remove('no-scroll');
+
+    if (pdfRenderTask) {
+      pdfRenderTask.cancel();
+      pdfRenderTask = null;
+    }
+    pdfDocument = null;
+    if (pdfFallback) pdfFallback.style.display = 'none';
   }
 
   document.querySelectorAll('[data-pdf]').forEach((el) => {
@@ -1475,6 +1741,11 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && pdfOverlay && !pdfOverlay.hidden) closePdf();
+  });
+
+  window.addEventListener('resize', () => {
+    if (!pdfDocument) return;
+    pdfDocument.getPage(1).then(renderPage).catch(() => {});
   });
 </script>
 
